@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PH Tech - Assistência Técnica</title>
+    <style>
+        /* CONFIGURAÇÕES GERAIS / PALETA DE CORES */
+        :root {
+            --bg-principal: #0a0e17;
+            --bg-card: #121824;
+            --bg-input: #1a2336;
+            --cor-primaria: #00d2ff; /* Ciano Elétrico */
+            --cor-secundaria: #0066ff; /* Azul Tecnológico */
+            --texto-claro: #f8fafc;
+            --texto-mutado: #94a3b8;
+            --sucesso: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-claro);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* CABEÇALHO (NAVBAR) */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 10%;
+            background-color: rgba(10, 14, 23, 0.85);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            background: linear-gradient(45deg, var(--cor-primaria), var(--cor-secundaria));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav a {
+            color: var(--texto-claro);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--cor-primaria);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+            background: radial-gradient(circle at center, rgba(0, 210, 255, 0.08), transparent 60%);
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(45deg, var(--cor-primaria), var(--cor-secundaria));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--texto-mutado);
+            max-width: 650px;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+            color: #000;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 20px rgba(0, 210, 255, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0, 210, 255, 0.5);
+        }
+
+        /* SEÇÃO DE SERVIÇOS */
+        .secao {
+            padding: 6rem 10%;
+        }
+
+        .titulo-secao {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+        }
+
+        .titulo-secao span {
+            color: var(--cor-primaria);
+        }
+
+        .grid-servicos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card-servico {
+            background-color: var(--bg-card);
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card-servico:hover {
+            transform: translateY(-5px);
+            border-color: var(--cor-primaria);
+        }
+
+        .icone-servico {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--cor-primaria), var(--cor-secundaria));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .card-servico h3 {
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+        }
+
+        .card-servico p {
+            color: var(--texto-mutado);
+            font-size: 1rem;
+        }
+
+        /* SEÇÃO DE AGENDAMENTO (FORMULÁRIO) */
+        .bg-alternativo {
+            background-color: rgba(255, 255, 255, 0.01);
+            border-y: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .container-agenda {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: var(--bg-card);
+            padding: 3rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .grupo-formulario {
+            margin-bottom: 1.8rem;
+        }
+
+        .grupo-formulario label {
+            display: block;
+            margin-bottom: 0.6rem;
+            color: var(--texto-claro);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .grupo-formulario input, 
+        .grupo-formulario select, 
+        .grupo-formulario textarea {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--bg-input);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+        }
+
+        .grupo-formulario input:focus, 
+        .grupo-formulario select:focus, 
+        .grupo-formulario textarea:focus {
+            border-color: var(--cor-primaria);
+            box-shadow: 0 0 8px rgba(0, 210, 255, 0.2);
+        }
+
+        .linha-dupla {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        /* MENSAGEM DE SUCESSO DO AGENDAMENTO */
+        .mensagem-sucesso {
+            display: none;
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--sucesso);
+            color: var(--sucesso);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* DIFERENCIAIS */
+        .grid-diferenciais {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .item-diferencial h4 {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-diferencial p {
+            color: var(--texto-mutado);
+            font-size: 0.95rem;
+        }
+
+        /* RODAPÉ */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--texto-mutado);
+            font-size: 0.95rem;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            header { padding: 1rem 5%; }
+            nav a { margin-left: 1rem; font-size: 0.9rem; }
+            .hero h1 { font-size: 2.6rem; }
+            .secao { padding: 4rem 5%; }
+            .container-agenda { padding: 1.5rem; }
+            .linha-dupla { grid-template-columns: 1fr; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">PH<span>Tech</span></div>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#agendar">Agendar</a>
+            <a href="#diferenciais">Diferenciais</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>Sua Assistência Técnica de <span>Confiança</span></h1>
+        <p>Especialistas em reparos de alta precisão para smartphones, notebooks e computadores. Seu dispositivo novo, de novo.</p>
+        <a href="#agendar" class="btn">Agendar um Horário</a>
+    </section>
+
+    <section class="secao" id="servicos">
+        <h2 class="titulo-secao">Nossos <span>Serviços</span></h2>
+        <div class="grid-servicos">
+            
+            <div class="card-servico">
+                <div class="icone-servico">📱</div>
+                <h3>Smartphones</h3>
+                <p>Troca de tela, baterias, e recuperação de aparelhos molhados (iPhone e Android).</p>
+            </div>
+
+            <div class="card-servico">
+                <div class="icone-servico">💻</div>
+                <h3>Notebooks</h3>
+                <p>Manutenção preventiva, telas quebradas, dobradiças.</p>
+            </div>
+
+            <div class="card-servico">
+                <div class="icone-servico">🖥️</div>
+                <h3>Computadores</h3>
+                <p>formatação, remoção de vírus e substituição de peças defeituosas.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="secao bg-alternativo" id="agendar">
+        <h2 class="titulo-secao">Marque seu <span>Horário</span></h2>
+        
+        <div class="container-agenda">
+            <div id="msgSucesso" class="mensagem-sucesso">
+                ✓ Agendamento solicitado com sucesso! Entraremos em contato para confirmar. PH TECH AGRADECE👍🏽
+            </div>
+
+            <form id="formAgendamento" onsubmit="enviarAgendamento(event)">
+                <div class="grupo-formulario">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" required placeholder="Ex: Henrique Delmondes">
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="whatsapp">WhatsApp / Telefone</label>
+                    <input type="tel" id="whatsapp" required placeholder="Ex: (11) 99999-9999">
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="aparelho">Tipo de Aparelho & Serviço</label>
+                    <select id="aparelho" required>
+                        <option value="" disabled selected>Selecione uma opção...</option>
+                        <option value="smartphone">Smartphone (Tela/Bateria/Outros)</option>
+                        <option value="notebook">Notebook (Upgrade/Reparo)</option>
+                        <option value="computador">Computador Desktop (Formatação/Hardware)</option>
+                        <option value="outro">Outros Dispositivos</option>
+                    </select>
+                </div>
+
+                <div class="linha-dupla">
+                    <div class="grupo-formulario">
+                        <label for="data">Escolha a Data</label>
+                        <input type="date" id="data" required>
+                    </div>
+                    <div class="grupo-formulario">
+                        <label for="hora">Melhor Horário</label>
+                        <select id="hora" required>
+                            <option value="" disabled selected>Selecione...</option>
+                            <option value="08:30">08:30</option>
+                            <option value="09:00">09:00</option>
+                            <option value="10:30">10:30</option>
+                            <option value="13:30">13:30</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:30">16:30</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="detalhes">Detalhes do Defeito (Opcional)</label>
+                    <textarea id="detalhes" rows="3" placeholder="Conte brevemente o que aconteceu com o aparelho..."></textarea>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%;">Confirmar Solicitação</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="secao" id="diferenciais">
+        <h2 class="titulo-secao">Por que escolher a <span>PH Tech</span>?</h2>
+        <div class="grid-diferenciais">
+            <div class="item-diferencial">
+                <div style="font-size: 2rem;">🛡️</div>
+                <h4>Garantia Inclusa</h4>
+                <p>Todos os nossos serviços contam com garantia pós-reparo.</p>
+            </div>
+            <div class="item-diferencial">
+                <div style="font-size: 2rem;">⚙️</div>
+                <h4>Peças de Qualidade</h4>
+                <p>Trabalhamos apenas com componentes homologados e de alta qualidade.</p>
+            </div>
+            <div class="item-diferencial">
+                <div style="font-size: 2rem;">⏱️</div>
+                <h4>Agilidade</h4>
+                <p>Seu aparelho pronto no menor tempo possível, sem enrolação.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 PH Tech Assistência Técnica. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        function enviarAgendamento(event) {
+            event.preventDefault(); // Impede a página de recarregar
+            
+            // Exibe a mensagem de sucesso verde
+            const msg = document.getElementById('msgSucesso');
+            msg.style.display = 'block';
+            
+            // Limpa o formulário
+            document.getElementById('formAgendamento').reset();
+            
+            // Rola suavemente para o topo da mensagem
+            msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Dica de ouro para o futuro: 
+            // Aqui você poderia integrar com uma ferramenta para enviar esses dados direto para o seu e-mail ou WhatsApp!
+        }
+    </script>
+</body>
+</html>
+
+<script>
+        function enviarAgendamento(event) {
+            event.preventDefault();
+
+            // Seu número configurado corretamente
+            const numeroWhatsapp = '5511926348792'; 
+
+            // Captura dados do formulário
+            const nome = document.getElementById('nome').value;
+            const whatsapp = document.getElementById('whatsapp').value;
+            const aparelhoSelect = document.getElementById('aparelho');
+            const aparelho = aparelhoSelect.options[aparelhoSelect.selectedIndex].text;
+            const dataFormatoOriginal = document.getElementById('data').value;
+            const hora = document.getElementById('hora').value;
+            const detalhes = document.getElementById('detalhes').value || "Não informado";
+
+            // Formata a data para DD/MM/AAAA
+            const dataFormatada = dataFormatoOriginal.split('-').reverse().join('/');
+
+            // Monta a mensagem estruturada
+            const textoMensagem = `Olá, PH Tech! Gostaria de confirmar um agendamento:\n\n` +
+                                  `*Nome:* ${nome}\n` +
+                                  `*Contato:* ${whatsapp}\n` +
+                                  `*Aparelho/Serviço:* ${aparelho}\n` +
+                                  `*Data:* ${dataFormatada}\n` +
+                                  `*Horário:* ${hora}\n` +
+                                  `*Detalhes do Defeito:* ${detalhes}`;
+
+            const textoCodificado = encodeURIComponent(textoMensagem);
+            const linkWhatsapp = `https://api.whatsapp.com/send?phone=${numeroWhatsapp}&text=${textoCodificado}`;
+
+            // Exibe mensagem de feedback visual
+            const msg = document.getElementById('msgSucesso');
+            msg.style.display = 'block';
+            msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Reseta formulário
+            document.getElementById('formAgendamento').reset();
+
+            // Abre o WhatsApp após 1 segundo
+            setTimeout(() => {
+                window.open(linkWhatsapp, '_blank');
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
+
+</section>
+
+<section class="secao bg-alternativo" id="historia">
+    <h2 class="titulo-secao">Nossa <span>História</span></h2>
+    <div class="conteudo-historia">
+        <p>"A PH Tech começou com apenas um sonho de um menino que queria ter uma assistência técnica em casa. E aos seus 16 anos deu o seu primeiro passo na sua assistência técnica. Começou errando, mas com o passar do tempo foi aprendendo bastante."</p>
+        <div class="autor">— Fundador da PH Tech</div>
+    </div>
+</section>
